@@ -1476,3 +1476,19 @@ main{position:relative}
 .prose.n-text{max-width:none}
 /* телефон: фото с птицей – первым, над текстом */
 @media (max-width:47.5rem){ .n-top{display:flex;flex-direction:column} .n-pair{display:contents} .n-ph{order:-1;margin-bottom:var(--space-m)} .n-pair .n-tsirk{margin-top:var(--space-s)} }
+/* Narva 2025, ряд «фото – карта»: колонки как у текста, карта ровно по высоте фото, без внутренних полей */
+@media (min-width:64rem){
+  .n-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-xl);align-items:start}
+  .n-pair .n-tsirk{margin:0}
+  .n-pair .nt-map,.n-ph img{aspect-ratio:1/0.82}
+  .n-pair .n-tsirk .nt-cap{top:0}
+  .n-pair .n-tsirk .nt-prev{left:0}.n-pair .n-tsirk .nt-next{right:0}
+  .n-pair .n-tsirk .nt-scale{bottom:0}
+}
+/* кнопки карты – плотные, бирюзовые */
+.n-tsirk .nt-prev,.n-tsirk .nt-next{background:var(--teal);border-color:var(--teal);color:#fff;backdrop-filter:none;box-shadow:0 .4rem 1rem -.4rem rgba(20,16,60,.45)}
+.n-tsirk .nt-prev:hover:not(:disabled),.n-tsirk .nt-next:hover:not(:disabled){background:color-mix(in srgb, var(--teal) 80%, #000);border-color:color-mix(in srgb, var(--teal) 80%, #000)}
+/* телефон: заголовок, под ним фото, потом текст и карта */
+@media (max-width:47.5rem){ .n-text{display:contents} .n-text h2{order:-2} .n-ph{order:-1;margin-bottom:var(--space-s)} }
+/* шкала лет на телефоне: старое правило прятало каждый второй год – на ленте видны все */
+@media (max-width:47.5rem){ .nt-scale .nt-ticks span{visibility:visible} }
