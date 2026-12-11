@@ -216,3 +216,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ph]'); if (!b) return;
   const a = b.parentElement.querySelector('.th-ph a'); if (a) a.click();
 });
+
+// фоновые фото блоков (data-bg) – подгружаются, когда до блока остаётся около экрана; так длинные ленты не грузят всё сразу
+(function () {
+  const show = el => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute('data-bg'); };
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); show(e.target); } }), { rootMargin: '100% 0px' });
+  const lazy = (root = document) => root.querySelectorAll('[data-bg]').forEach(el => io ? io.observe(el) : show(el));
+  window.ingeriLazy = lazy;
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', () => lazy()) : lazy();
+})();

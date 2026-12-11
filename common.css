@@ -1492,7 +1492,12 @@ main{position:relative}
 @media (max-width:47.5rem){ .n-text{display:contents} .n-text h2{order:-2} .n-ph{order:-1;margin-bottom:var(--space-s)} }
 /* шкала лет на телефоне: старое правило прятало каждый второй год – на ленте видны все */
 @media (max-width:47.5rem){ .nt-scale .nt-ticks span{visibility:visible} }
-/* телефон: подпись карты поверх карты, читается за счёт широкой тени цвета листа */
+/* телефон: подпись карты поверх карты на мягком пятне цвета листа. Тень у букв прежняя, лёгкая:
+   широкая text-shadow обрезалась краем подписи и давала заметный прямоугольник */
 @media (max-width:47.5rem){
-  .n-tsirk .nt-cap b,.n-tsirk .nt-cap span,.n-tsirk .nt-cap a{text-shadow:0 0 .35rem var(--sheet-bg,#F1E7D4),0 0 .8rem var(--sheet-bg,#F1E7D4),0 0 1.4rem var(--sheet-bg,#F1E7D4),0 0 1.4rem var(--sheet-bg,#F1E7D4)}
+  .n-tsirk .nt-cap{overflow:visible;z-index:1;isolation:isolate}
+  .n-tsirk .nt-cap::before{content:'';position:absolute;inset:-2rem 8% -3.5rem;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,var(--sheet-bg,#F1E7D4) 40%,color-mix(in srgb,var(--sheet-bg,#F1E7D4) 75%,transparent) 62%,color-mix(in srgb,var(--sheet-bg,#F1E7D4) 30%,transparent) 82%,transparent)}
 }
+/* телефон: цветов в шапке нет (как было до привязки к диагонали) – правило темы в странице их показывало поверх логотипа */
+@media (max-width:47.5rem){ .mast>.garden{display:none!important} }

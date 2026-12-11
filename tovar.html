@@ -158,12 +158,12 @@ u=(m,w,h)=>h?`https://static.wixstatic.com/media/${m}/v1/fill/w_${w},h_${h},al_c
 eur=p=>p.toFixed(2).replace('.',',')+' €';
 document.title=g.n+' – Дом Ингрии';pn.textContent=g.n;pc.textContent=g.c;pcr.textContent=g.c;pp.textContent=eur(g.p);
 pd.textContent=g.d||'';pd.hidden=!pd.textContent;
-pimg.src=u(g.m[0],1200);pth.innerHTML=g.m.length>1?g.m.map((m,i)=>`<button type="button" class="${i?'':'on'}" style="background-image:url('${u(m,160,160)}')" data-m="${m}" aria-label="Фото ${i+1}"></button>`).join(''):'';
+pimg.src=u(g.m[0],1200);pth.innerHTML=g.m.length>1?g.m.map((m,i)=>`<button type="button" class="${i?'':'on'}" data-bg="${u(m,160,160)}" data-m="${m}" aria-label="Фото ${i+1}"></button>`).join(''):'';
 pth.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pimg.src=u(b.dataset.m,1200);pth.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
 const q=document.querySelector('.qty span');document.querySelectorAll('.qty button').forEach((b,i)=>b.addEventListener('click',()=>{q.textContent=Math.max(1,+q.textContent+(i?1:-1));}));
 const same=Object.entries(GOODS).filter(([k,x])=>x.c===g.c&&k!==gid).slice(0,4);
 relh.textContent='Ещё из раздела «'+g.c+'»';
-rel.innerHTML=same.map(([k,x])=>`<a class="item" href="tovar.html#${k}"><div class="pic" style="background-image:url('${u(x.m[0],500,500)}')"></div><div class="body"><h4>${x.n}</h4><div class="buy"><span class="price">${eur(x.p)}</span><span class="add"><svg class="ic"><use href="#i-bag"/></svg></span></div></div></a>`).join('');
+rel.innerHTML=same.map(([k,x])=>`<a class="item" href="tovar.html#${k}"><div class="pic" data-bg="${u(x.m[0],500,500)}"></div><div class="body"><h4>${x.n}</h4><div class="buy"><span class="price">${eur(x.p)}</span><span class="add"><svg class="ic"><use href="#i-bag"/></svg></span></div></div></a>`).join('');
 })();</script>
 </main>
 
@@ -174,7 +174,7 @@ rel.innerHTML=same.map(([k,x])=>`<a class="item" href="tovar.html#${k}"><div cla
     <div><h5>Разделы</h5><p><a href="narva-2025.html">Narva 2025</a></p><p><a href="magazin.html">Магазин</a></p><p><a href="kontakty.html">Контакты</a></p></div>
     <div><h5>Мы в сетях</h5><div class="soc"><a href="#" aria-label="Telegram"><svg class="ic"><use href="#i-tg"/></svg></a><a href="#" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a><a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a><a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a></div></div>
   </div></div>
-  <div class="partners"><div class="wrap"><img src="img/partners.png" alt="Партнёры: Нарвский колледж Тартуского университета, Ingeri Maja, Fenno-Ugria, город Нарва, Министерство культуры Эстонии"></div></div>
+  <div class="partners"><div class="wrap"><img loading="lazy" src="img/s/partners.png" alt="Партнёры: Нарвский колледж Тартуского университета, Ingeri Maja, Fenno-Ugria, город Нарва, Министерство культуры Эстонии"></div></div>
 <div class="legal-line"><div class="wrap"><span>© 2026 MTÜ Ingeri Maja · рег. код 80606857</span><a href="usloviya.html">Условия продажи</a><a href="dostavka.html">Доставка и возврат</a><a href="privatnost.html">Конфиденциальность и куки</a></div></div></footer>
 </div>
 <script>document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement,m=r.dataset.theme==='light'?'bright':'light';r.dataset.theme=m;localStorage.setItem('ingeri-mode',m);}))</script>

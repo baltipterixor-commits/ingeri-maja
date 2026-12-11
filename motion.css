@@ -165,8 +165,8 @@ main.arriving{animation:main-in .4s cubic-bezier(.25,.8,.25,1) both}
 .gi i,.th-main>i,.fmt>button.pic{position:relative;overflow:hidden}
 .gi i::before,.th-main>i::before,.fmt>button.pic::before{content:'';position:absolute;inset:0;background:inherit;background-size:cover;background-position:center}
 .th-main>i>*,.fmt>button.pic>*{z-index:1}
-.card-p .pic::before,.item .pic::before,.gal a img,.mos a img,.ev-pic img,.gi i::before,.th-main>i::before,.fmt>button.pic::before{
+.card-p .pic::before,.item .pic::before,.gal a img,.mos a img,.gi i::before,.th-main>i::before,.fmt>button.pic::before{
   transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.75,.3,1)}
-.card-p:hover .pic::before,.item:hover .pic::before,.gal a:hover img,.mos a:hover img,.ev:hover .ev-pic img,
+.card-p:hover .pic::before,.item:hover .pic::before,.gal a:hover img,.mos a:hover img,
 .gi:hover i::before,.th-main:hover>i::before,.fmt:hover>button.pic::before{transform:scale(1)}
-@media (prefers-reduced-motion:reduce){ .gi i::before,.th-main>i::before,.fmt>button.pic::before,.gal a img,.mos a img,.ev-pic img{transition:none} }
+@media (prefers-reduced-motion:reduce){ .gi i::before,.th-main>i::before,.fmt>button.pic::before,.gal a img,.mos a img{transition:none} }

@@ -150,7 +150,7 @@ html[data-theme=bright]{--hero-card:var(--yellow);--flw:#F0D95A;--fly:#EAC81F;--
 <aside class="co-sum"><h2>Ваш заказ</h2><div class="co-items"></div><div class="co-total"><span>Итого без доставки</span><b></b></div>
 <a class="more" href="magazin.html">Продолжить покупки<svg class="ic"><use href="#i-arrow"/></svg></a></aside></div>
 <script>(()=>{const r=()=>{const C=window.ingeriCart;if(!C)return;const c=C.load(),G=C.G(),box=document.querySelector('.co-items');if(!box)return;
-box.innerHTML=c.length?c.map(x=>{const g=G[x.id];return g?`<div class="co-it"><i style="background-image:url('${C.img(g.m,120)}')"></i><span>${g.n}<small>${x.q} × ${C.eur(g.p)}</small></span><b>${C.eur(g.p*x.q)}</b></div>`:''}).join(''):'<p>Корзина пуста.</p>';
+box.innerHTML=c.length?c.map(x=>{const g=G[x.id];return g?`<div class="co-it"><i data-bg="${C.img(g.m,120)}"></i><span>${g.n}<small>${x.q} × ${C.eur(g.p)}</small></span><b>${C.eur(g.p*x.q)}</b></div>`:''}).join(''):'<p>Корзина пуста.</p>';
 document.querySelector('.co-total b').textContent=C.eur(C.total());document.querySelector('.co-pay').disabled=!c.length;};
 window.ingeriCheckoutRender=r;r();
 document.querySelector('.co-form').addEventListener('submit',e=>{const f=e.target;if(!f.checkValidity()){f.reportValidity();return;}f.querySelector('.co-msg').hidden=false;});})();</script></div></section>
@@ -163,7 +163,7 @@ document.querySelector('.co-form').addEventListener('submit',e=>{const f=e.targe
     <div><h5>Разделы</h5><p><a href="narva-2025.html">Narva 2025</a></p><p><a href="magazin.html">Магазин</a></p><p><a href="kontakty.html">Контакты</a></p></div>
     <div><h5>Мы в сетях</h5><div class="soc"><a href="#" aria-label="Telegram"><svg class="ic"><use href="#i-tg"/></svg></a><a href="#" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a><a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a><a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a></div></div>
   </div></div>
-  <div class="partners"><div class="wrap"><img src="img/partners.png" alt="Партнёры: Нарвский колледж Тартуского университета, Ingeri Maja, Fenno-Ugria, город Нарва, Министерство культуры Эстонии"></div></div>
+  <div class="partners"><div class="wrap"><img loading="lazy" src="img/s/partners.png" alt="Партнёры: Нарвский колледж Тартуского университета, Ingeri Maja, Fenno-Ugria, город Нарва, Министерство культуры Эстонии"></div></div>
 <div class="legal-line"><div class="wrap"><span>© 2026 MTÜ Ingeri Maja · рег. код 80606857</span><a href="usloviya.html">Условия продажи</a><a href="dostavka.html">Доставка и возврат</a><a href="privatnost.html">Конфиденциальность и куки</a></div></div></footer>
 </div>
 <script>document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const r=document.documentElement,m=r.dataset.theme==='light'?'bright':'light';r.dataset.theme=m;localStorage.setItem('ingeri-mode',m);}))</script>
