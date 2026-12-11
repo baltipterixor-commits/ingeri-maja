@@ -1474,3 +1474,5 @@ main{position:relative}
 .n-pair .n-tsirk{margin:0 calc(var(--gutter) * -1) 0 0}
 @media (max-width:64rem){ .n-pair{grid-template-columns:minmax(0,1fr);gap:var(--space-m)} .n-pair .n-tsirk{margin:0 calc(var(--gutter) * -1)} }
 .prose.n-text{max-width:none}
+/* телефон: фото с птицей – первым, над текстом */
+@media (max-width:47.5rem){ .n-top{display:flex;flex-direction:column} .n-pair{display:contents} .n-ph{order:-1;margin-bottom:var(--space-m)} .n-pair .n-tsirk{margin-top:var(--space-s)} }
