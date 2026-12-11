@@ -40,7 +40,7 @@
     drawer.querySelector('.cd-x').addEventListener('click', close);
     drawer.addEventListener('click', e => {
       const b = e.target.closest('[data-q]'); if (b) setQ(b.dataset.id, +b.dataset.q);
-      if (e.target.closest('.cd-go')) close();
+      if (e.target.closest('.cd-go, a[href]')) close();   // любая ссылка в корзине («В магазин», товар, оформление) – корзина сворачивается
     });
   };
   const open = flash => { if (!drawer) build(); render(flash); drawer.classList.add('open'); document.body.classList.add('cart-open'); };
