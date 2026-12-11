@@ -1492,3 +1492,13 @@ main{position:relative}
 @media (max-width:47.5rem){ .n-text{display:contents} .n-text h2{order:-2} .n-ph{order:-1;margin-bottom:var(--space-s)} }
 /* шкала лет на телефоне: старое правило прятало каждый второй год – на ленте видны все */
 @media (max-width:47.5rem){ .nt-scale .nt-ticks span{visibility:visible} }
+/* телефон: подпись карты – над картой, на листе, а не поверх линий маршрута */
+@media (max-width:47.5rem){
+  .n-tsirk .nt-cap{position:relative;top:auto!important;left:auto;right:auto;height:6.6rem;padding:0 var(--space-s);justify-content:flex-start}
+  .n-tsirk .nt-cap b,.n-tsirk .nt-cap span,.n-tsirk .nt-cap a{text-shadow:none}
+  .n-tsirk .nt-map{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
+}
+@media (max-width:47.5rem){
+  .n-pair .n-tsirk{padding-top:6.6rem}
+  .n-tsirk .nt-prev,.n-tsirk .nt-next{top:calc(50% + 3.3rem)}
+}
