@@ -1525,3 +1525,9 @@ main{position:relative}
 /* блок Narva 2025: скруглённые углы у синей панели и у плиток с видео, как у карточек сайта */
 .n25 .panel{border-radius:var(--r-card)}
 .n25 .vids a{border-radius:var(--r-card)}
+/* значок раздела на телефоне – по центру между строкой пути и низом заголовка (subnav.js, --ph-mid) */
+@media (max-width:47.5rem){
+  .inner .page-head .wrap.ph-mid .ph-sprout{top:calc(var(--ph-mid) - var(--sz) * .923)}
+  .inner .page-head .wrap.ph-mid .emb{position:absolute;right:var(--gutter);top:var(--ph-mid);transform:translateY(-50%);margin:0}
+  .inner .page-head .wrap.ph-mid:has(.emb) .ph-t{padding-right:calc(var(--emb-w) + var(--space-s))}
+}

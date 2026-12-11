@@ -225,3 +225,43 @@ document.addEventListener('click', e => {
   window.ingeriLazy = lazy;
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', () => lazy()) : lazy();
 })();
+
+/* Значок раздела в шапке на телефоне (цветок .ph-sprout, логотип Narva .emb): по центру между
+   верхом заглавных букв строки пути и базовой линией заголовка (последней строки, если их две) –
+   отступ сверху равен отступу снизу. Меряем по шрифту и отдаём CSS переменной --ph-mid;
+   без скрипта – как раньше. */
+(function () {
+  var NARROW = '(max-width: 47.5rem)';
+  var ctx = document.createElement('canvas').getContext('2d');
+  function metrics(el) {
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+    ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = ctx.measureText('ГДН');
+    var lh = parseFloat(cs.lineHeight);
+    return { asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent, cap: m.actualBoundingBoxAscent,
+             lh: isNaN(lh) ? fs * 1.2 : lh, pt: parseFloat(cs.paddingTop), pb: parseFloat(cs.paddingBottom) };
+  }
+  // базовая линия строки, у которой известен верх строчного блока
+  function baseline(lineTop, m) { return lineTop + (m.lh - (m.asc + m.desc)) / 2 + m.asc; }
+  function mid() {
+    document.querySelectorAll('.inner .page-head .wrap').forEach(function (w) {
+      var h = w.querySelector('h1');
+      if (!h || !matchMedia(NARROW).matches) { w.classList.remove('ph-mid'); return; }
+      var c = w.querySelector('.crumbs') || h, wr = w.getBoundingClientRect();
+      var mc = metrics(c), mh = metrics(h);
+      var cr = c.getBoundingClientRect(), hr = h.getBoundingClientRect();
+      var capTop = baseline(cr.top + mc.pt, mc) - mc.cap;
+      var base = baseline(hr.bottom - mh.pb - mh.lh, mh);
+      w.style.setProperty('--ph-mid', ((capTop + base) / 2 - wr.top) + 'px');
+      var emb = w.querySelector('.emb');
+      if (emb) w.style.setProperty('--emb-w', emb.getBoundingClientRect().width + 'px');
+      w.classList.add('ph-mid');
+    });
+  }
+  window.ingeriPhMid = mid;
+  var t;
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(mid, 120); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mid); else mid();
+  addEventListener('load', mid);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(mid);
+})();

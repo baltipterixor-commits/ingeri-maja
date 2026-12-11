@@ -29,6 +29,7 @@
       window.ingeriLang && window.ingeriLang();
       window.ingeriStars && window.ingeriStars(main);
       window.ingeriLazy && window.ingeriLazy(main);
+      window.ingeriPhMid && window.ingeriPhMid();
       // мобильное меню закрыть
       document.querySelector('.navbar .menu')?.classList.remove('open'); document.body.classList.remove('menu-open');
       window.ROUTE_ARG = file === 'tovar.html' ? arg : null;
