@@ -1460,3 +1460,17 @@ main{position:relative}
 .c-edge.c-l{transform:translateX(-45%)} .c-edge.c-r{transform:translateX(45%)}
 .c-edge.in{transform:none}
 .c-edge.now,.c-edge.now .st{transition:none}
+.mos a[hidden]{display:none!important}
+/* Narva 2025: текст во всю ширину (на ПК в две колонки), под ним фото с птицей слева и карта справа */
+.n-top{margin-bottom:var(--space-l)}
+.n-text h2{font-size:var(--step-3);margin-bottom:var(--space-s)}
+.n-text p{line-height:1.6;margin-bottom:var(--space-xs)}
+@media (min-width:64rem){ .n-text{columns:2;column-gap:var(--space-xl)} .n-text h2{column-span:all} .n-text p{break-inside:avoid-column} }
+.n-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-l);align-items:center;margin-top:var(--space-m)}
+.n-pair>*{min-width:0}
+.n-ph{margin:0}
+.n-ph img{display:block;width:100%;aspect-ratio:877/756;object-fit:cover;border-radius:var(--r-card)}
+.n-ph figcaption{margin-top:var(--space-2xs);font-size:var(--step--1);color:var(--ink-2)}
+.n-pair .n-tsirk{margin:0 calc(var(--gutter) * -1) 0 0}
+@media (max-width:64rem){ .n-pair{grid-template-columns:minmax(0,1fr);gap:var(--space-m)} .n-pair .n-tsirk{margin:0 calc(var(--gutter) * -1)} }
+.prose.n-text{max-width:none}
