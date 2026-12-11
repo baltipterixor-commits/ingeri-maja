@@ -1,0 +1,15 @@
+/* Значок загрузки: цветок Narva. Ромбы в центре неподвижны; восемь ветвей по сторонам ромба
+   выдвигаются и втягиваются по очереди по часовой стрелке – волна идёт по кругу (цикл 1.6 с). */
+.loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:var(--ldr-bg,#fff);transition:opacity .6s cubic-bezier(.2,.7,.2,1),visibility .6s}
+.loader.out{opacity:0;visibility:hidden}
+.ldr-mark{width:8rem;height:8rem;overflow:visible}
+.ldr-name{font:700 1rem/1 'Vaksali','Arial Narrow',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ldr-ink,#1F1B55);opacity:.6}
+.ldr-flower .pist{fill:none;stroke:var(--ldr-line,#136E97);stroke-width:12;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:.82;
+  animation:piston 1.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .2s - 1.6s)}
+@keyframes piston{0%,100%{stroke-dashoffset:.82}25%{stroke-dashoffset:0}55%{stroke-dashoffset:.82}}
+.ldr-flower .ring{fill:none;stroke:var(--ldr-line,#136E97);stroke-width:12;stroke-linejoin:miter}
+.ldr-flower .core{fill:#E2C622}
+.ldr-flower .eye{fill:#AF1F5E}
+.loader.dark{--ldr-bg:#136E97;--ldr-line:#fff;--ldr-ink:#fff}
+body.is-loading{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ldr-flower .pist{animation:none;stroke-dashoffset:0}}

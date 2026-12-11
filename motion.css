@@ -1,0 +1,172 @@
+/* Движение и отклик. Принципы: отклик на наведение ≤ 0.1–0.2 с, без смены раскладки;
+   появление блоков – один раз, коротко; узор живёт медленно и фоном; всё гасится при prefers-reduced-motion. */
+:root{
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --ease-spring: cubic-bezier(.3,1.4,.5,1);
+  --t-fast: .16s;
+  --t-mid: .32s;
+  --t-slow: .7s;
+}
+
+/* меню: при прокрутке липнет, появляется мини-логотип, тень */
+.navbar{transition:box-shadow var(--t-mid) var(--ease-out)}
+.is-scrolled .navbar{box-shadow:0 .5rem 1.5rem rgba(31,27,85,.22)}
+.mini{transition:width var(--t-mid) var(--ease-out)}
+.is-scrolled .mini{width:var(--nav-h)}
+/* линия идёт от названия вправо и входит в середину цветка у края; цветок раскрывается: плечи, верх, ветви, середина */
+.vine path:not(.v-core):not(.v-eye){stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw var(--dur,.45s) var(--ease-out) var(--del,0s) forwards}
+.vine .v-line{--dur:.9s;--del:.2s;animation-timing-function:cubic-bezier(.5,0,.5,1)!important}
+.vine .v-arm-l,.vine .v-arm-r{--dur:.45s;--del:1.05s}
+.vine .v-ring{--dur:.4s;--del:1.4s}
+.vine .v-b2-l,.vine .v-b2-r{--dur:.3s;--del:1.65s}
+.vine .v-b1-l,.vine .v-b1-r{--dur:.3s;--del:1.78s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vine .v-core,.vine .v-eye{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--ease-spring) 1.95s both}
+.vine .v-eye{animation-delay:2.1s}
+.brand>*{animation:rise .6s var(--ease-out) both}.brand>*:nth-child(2){animation-delay:.12s}
+/* узор в правом клине медленно дрейфует */
+.wr{background-repeat:repeat}
+/* ===== ОТКЛИК НА ВЗАИМОДЕЙСТВИЕ – одно правило для всех блоков =====
+   Два вида взаимодействия: наведение и нажатие. Внутри блока всё, что меняется, стартует одновременно
+   и идёт одним временем и одной кривой: --t-hover / --ease-hover. Без задержек и пружин внутри блока.
+   Нажатие: сам блок чуть проседает за --t-press, вложенное не трогается. */
+:root{--t-hover:.3s;--ease-hover:cubic-bezier(.25,.8,.25,1);--t-press:.1s}
+.btn,.btn .ic,.more .ic,
+.card-p,.item,.card-p .pic::before,.item .pic::before,.card-p .label .ic,.item::after,.add,
+.tabs a,.tabs a .big,.tabs a>.ic,
+.n25 .vids a::before,.n25 .vids .play,
+.menu .sub a,.menu .sub a .st,.menu .car{
+  transition-property:transform,background-color,background-position,color,border-color,box-shadow,opacity,width,margin;
+  transition-duration:var(--t-hover);transition-timing-function:var(--ease-hover);transition-delay:0s}
+/* нажатие */
+.btn:active,.card-p:active,.item:active,.tabs a:active,.add:active{transition-duration:var(--t-press)}
+
+/* кнопки */
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn:hover .ic{transform:scale(1.12)}
+.more:hover .ic{transform:translateX(.3rem)}
+
+/* карточки программ и товаров: подъём, тень, зум фото, метка, полоса узора, кнопка – всё вместе */
+.card-p:hover,.item:hover{transform:translateY(-6px);box-shadow:0 1.25rem 2.5rem -1rem rgba(31,27,85,.35)}
+.card-p:active,.item:active{transform:translateY(-3px) scale(.985)}
+.card-p .pic,.item .pic{position:relative;overflow:hidden}
+.card-p .pic::before,.item .pic::before{content:'';position:absolute;inset:0;background:inherit;background-size:cover;background-position:center}
+.card-p:hover .pic::before,.item:hover .pic::before{transform:scale(1.06)}
+.item .tag{z-index:1}
+.card-p:hover .label .ic{transform:rotate(-12deg) scale(1.2)}
+.item:hover::after{background-position-x:calc(var(--orn-size) * .5)}
+.item:hover .add{transform:scale(1.12)}
+.add:active{transform:scale(.92)}
+
+/* плитки разделов */
+.tabs a:hover{transform:translateY(-2px)}
+.tabs a:active{transform:scale(.98)}
+.tabs a:hover .big{transform:scale(1.18) rotate(-6deg)}
+.tabs a:hover>.ic{transform:translateX(.3rem)}
+
+/* видео Narva */
+.n25 .vids a{overflow:hidden}
+.n25 .vids a::before{content:'';position:absolute;inset:0;background:rgba(19,110,151,0)}
+.n25 .vids a:hover::before{background:rgba(19,110,151,.25)}
+.n25 .vids a:hover .play{transform:translate(-50%,-50%) scale(1.18)}
+/* узор блока Narva медленно дрейфует */
+.n25{animation:orn-drift 90s linear infinite}
+@keyframes orn-drift{to{background-position:calc(50% + var(--orn-size) * 4) calc(var(--orn-size) * -.25)}}
+
+/* первый экран: фото чуть «дышит», звёзды в углу появляются по очереди */
+@keyframes hero-in{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
+
+
+/* первый экран: фото мягко приближается, звёзды в углу появляются по очереди */
+.hero .photo::before{content:'';position:absolute;inset:0;background:inherit;background-size:cover;background-position:inherit;animation:soft-zoom 9s cubic-bezier(.2,.6,.3,1) both}
+@keyframes soft-zoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero .cluster{z-index:1}
+.cluster path{transform-box:fill-box;transform-origin:center;animation:star-in .7s var(--ease-spring) both}
+.cluster g:nth-child(1) path{animation-delay:.5s}.cluster g:nth-child(2) path{animation-delay:.62s}.cluster g:nth-child(3) path{animation-delay:.74s}.cluster g:nth-child(4) path{animation-delay:.86s}.cluster g:nth-child(5) path{animation-delay:.98s}
+@keyframes star-in{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:none;opacity:1}}
+/* первый экран: одно короткое появление */
+.hero{animation:hero-fade .6s var(--ease-out) .1s both}
+@keyframes hero-fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+
+/* появление при прокрутке (класс ставит motion.js) */
+/* после появления класс снимается (motion.js), чтобы не перебивать общий отклик на наведение */
+.reveal{opacity:0;transform:translateY(1.25rem);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)!important;transition-delay:var(--d,0s)!important}
+.reveal.in{opacity:1;transform:none}
+/* лента над заголовком раздела «прорисовывается» */
+.sec-head .ribbon{transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease-out) .1s}
+.in .ribbon,.shown .ribbon,.ribbon.in{transform:none} /* .shown остаётся после появления */
+
+/* меню: подменю и все его пункты появляются одновременно */
+.menu .sub a{opacity:0;transform:translateX(-.4rem)}
+.menu>div:hover .sub a{opacity:1;transform:none}
+.menu>div:hover .car{transform:rotate(180deg)}
+
+/* доступность: без движения */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .sec-head .ribbon{transform:none}
+  .menu .sub a{opacity:1;transform:none}
+}
+/* телефон */
+@media (max-width:47.5rem){ .menu .sub a{opacity:1;transform:none} }
+
+/* анимации появления ждут, пока уйдёт значок загрузки */
+body:not(.ready) .mast *, body:not(.ready) .mast, body:not(.ready) .hero *, body:not(.ready) .hero{animation-play-state:paused!important}
+
+/* подменю Narva 2025: звезда появляется только у пункта под курсором, текст чуть сдвигается */
+.menu .sub a .st{color:var(--magenta);width:0;opacity:0;transform:scale(0) rotate(-90deg);margin-right:calc(-1 * var(--space-2xs))}
+.menu .sub a:hover .st,.menu .sub a:focus-visible .st{width:.9em;opacity:1;transform:none;margin-right:0}
+
+/* цветы (подвал и B1): рост – одно движение ease-in-out на всю последовательность: стебель разгоняется (ease-in),
+   плечи и верх идут ровно (linear), ветви и середина тормозят (ease-out); стыки без пауз.
+   Покачивание стартует вместе с ростом, от ровного положения. */
+.sprout path:not(.v-core):not(.v-eye){stroke-dasharray:1 1;stroke-dashoffset:1}
+.sprout .v-core,.sprout .v-eye{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.grow .sprout path:not(.v-core):not(.v-eye){animation:draw var(--dur,.2s) var(--e,linear) calc(var(--del,0s) + var(--s,0s)) forwards}
+.grow .sprout .v-stem{--dur:.5s;--del:0s;--e:cubic-bezier(.45,0,1,1)}
+.grow .sprout .v-arm-l,.grow .sprout .v-arm-r{--dur:.2s;--del:.5s}
+.grow .sprout .v-ring{--dur:.15s;--del:.7s}
+.grow .sprout .v-b2-l,.grow .sprout .v-b2-r{--dur:.18s;--del:.85s;--e:cubic-bezier(0,0,.55,1)}
+.grow .sprout .v-b1-l,.grow .sprout .v-b1-r{--dur:.22s;--del:.95s;--e:cubic-bezier(0,0,.55,1)}
+.grow .sprout .v-core,.grow .sprout .v-eye{animation:bloom .4s cubic-bezier(0,0,.4,1) calc(.95s + var(--s,0s)) forwards}
+@keyframes bloom{from{transform:scale(0)}to{transform:none}}
+.sprout.s1{--s:.1s}.sprout.s2{--s:0s}.sprout.s3{--s:.2s}
+.grow .sprout{animation:sway 6s ease-in-out var(--s,0s) infinite}
+.grow .sprout.s1{animation-duration:5.2s}.grow .sprout.s3{animation-duration:7s;animation-direction:reverse}
+/* --lean – наклон от курсора (motion.js), складывается с покачиванием */
+@keyframes sway{0%,100%{transform:rotate(var(--lean,0deg))}25%{transform:rotate(calc(var(--lean,0deg) - 1.6deg))}75%{transform:rotate(calc(var(--lean,0deg) + 1.6deg))}}
+@media (prefers-reduced-motion:reduce){.sprout path{stroke-dashoffset:0!important}.sprout .v-core,.sprout .v-eye{transform:none}}
+
+/* фото в карточках – с инерцией: трогается вместе с карточкой и в её темпе, а когда карточка встала,
+   ещё немного доезжает, замедляясь; на уходе так же – назад вместе с карточкой и с хвостом.
+   Кривая: быстрый старт и длинное торможение, одна в обе стороны. */
+.card-p .pic::before,.item .pic::before{transition-property:transform;transition-duration:1.4s;transition-timing-function:cubic-bezier(.2,.75,.3,1)}
+@media (prefers-reduced-motion:reduce){ .card-p .pic::before,.item .pic::before{transition:none} }
+/* приближение фото чуть уходит вверх – по тому же вектору, что и подъём карточки */
+.card-p:hover .pic::before,.item:hover .pic::before{transform:translateY(-1.5%) scale(1.06)}
+
+/* мягкий переход между страницами (soft.js): шапка не проигрывает вход заново, содержимое уходит и приходит */
+main.leaving{opacity:0;transform:translateY(-.5rem);transition:opacity .17s ease-in,transform .17s ease-in}
+.nav-soft main{animation:main-in .4s cubic-bezier(.25,.8,.25,1) both}
+@keyframes main-in{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
+.nav-soft .brand>*,.nav-soft .hero,.nav-soft .hero .photo::before,.nav-soft .cluster path,
+.nav-soft .mast .sprout path,.nav-soft .mast .sprout .v-core,.nav-soft .mast .sprout .v-eye{animation-duration:0s!important;animation-delay:0s!important}
+.nav-soft .hero{animation:none!important}
+@media (prefers-reduced-motion:reduce){ .nav-soft main{animation:none} }
+.nav-soft .mast .sprout path{stroke-dashoffset:0!important}
+.nav-soft .mast .sprout .v-core,.nav-soft .mast .sprout .v-eye{transform:none!important}
+main.arriving{animation:main-in .4s cubic-bezier(.25,.8,.25,1) both}
+
+/* фото в блоках: стоят чуть приближенными, при наведении на блок мягко отдаляются – как фото первого экрана */
+.gi i,.th-main>i,.fmt>button.pic{position:relative;overflow:hidden}
+.gi i::before,.th-main>i::before,.fmt>button.pic::before{content:'';position:absolute;inset:0;background:inherit;background-size:cover;background-position:center}
+.th-main>i>*,.fmt>button.pic>*{z-index:1}
+.card-p .pic::before,.item .pic::before,.gal a img,.mos a img,.ev-pic img,.gi i::before,.th-main>i::before,.fmt>button.pic::before{
+  transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.75,.3,1)}
+.card-p:hover .pic::before,.item:hover .pic::before,.gal a:hover img,.mos a:hover img,.ev:hover .ev-pic img,
+.gi:hover i::before,.th-main:hover>i::before,.fmt:hover>button.pic::before{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){ .gi i::before,.th-main>i::before,.fmt>button.pic::before,.gal a img,.mos a img,.ev-pic img{transition:none} }
