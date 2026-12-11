@@ -1512,3 +1512,16 @@ main{position:relative}
   .hero .photo{aspect-ratio:16/11;background-position:center 22%}
   .hero .card{padding:var(--space-m) var(--gutter) var(--space-l)}
 }
+/* ПК с горизонтальным экраном: первый экран и блок Narva 2025 – в высоту окна, но не выше 60rem;
+   на вертикальном экране – фиксированная высота, без растягивания на весь экран */
+@media (min-width:64rem) and (orientation:landscape){
+  .hero .grid{height:clamp(30rem, calc(100svh - var(--mast-h) - var(--nav-h)), 60rem)}
+  .n25{display:flex;flex-direction:column;min-height:clamp(34rem, calc(100svh - var(--nav-h)), 60rem)}
+  .n25>.wrap{flex:1;display:flex}.n25 .panel{flex:1;align-items:center}
+  .n25 .vids{align-self:stretch}
+}
+@media (min-width:47.5rem) and (orientation:portrait){ .hero .grid{height:44rem} }
+.n25 .n25-go{font-size:var(--step-0);padding:var(--space-xs) var(--space-m);gap:var(--space-2xs)}
+/* блок Narva 2025: скруглённые углы у синей панели и у плиток с видео, как у карточек сайта */
+.n25 .panel{border-radius:var(--r-card)}
+.n25 .vids a{border-radius:var(--r-card)}

@@ -14,6 +14,7 @@
     'События': ['Sündmused', 'Events'],
     'Программа года': ['Aasta programm', 'Programme of the year'],
     'Галерея': ['Galerii', 'Gallery'],
+    'Перейти к Narva 2025': ['Narva 2025 lehele', 'Go to Narva 2025'],
     'Магазин': ['Pood', 'Shop'],
     'Контакты': ['Kontakt', 'Contacts'],
     'Культурный центр в Нарве': ['Kultuurikeskus Narvas', 'Cultural centre in Narva'],
