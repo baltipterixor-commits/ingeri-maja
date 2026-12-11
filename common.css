@@ -1501,3 +1501,14 @@ main{position:relative}
 }
 /* телефон: цветов в шапке нет (как было до привязки к диагонали) – правило темы в странице их показывало поверх логотипа */
 @media (max-width:47.5rem){ .mast>.garden{display:none!important} }
+/* плашка про куки: шире, чтобы текст не сжимался в узкую колонку; на средних экранах кнопки – под текстом */
+.cc{width:min(60rem, calc(100% - 2 * var(--space-s)))}
+@media (min-width:47.5rem) and (max-width:64rem){ .cc{flex-direction:column;align-items:stretch} .cc-btns{justify-content:flex-end} }
+.cc-btns>*{justify-content:center;text-align:center}
+/* телефон: первый экран плотнее – вводный текст кеглем основного текста, фото пониже, поля карточки меньше */
+@media (max-width:47.5rem){
+  .hero .lead{font-size:var(--step-0);line-height:1.5}
+  .hero h1{font-size:var(--step-4)}
+  .hero .photo{aspect-ratio:16/11;background-position:center 22%}
+  .hero .card{padding:var(--space-m) var(--gutter) var(--space-l)}
+}
